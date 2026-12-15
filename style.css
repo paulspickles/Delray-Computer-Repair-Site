@@ -147,7 +147,60 @@ button[disabled]{opacity:.6;cursor:wait}
 @media(max-width:600px){.post{grid-template-columns:minmax(0,1fr)}.post svg{max-height:160px;object-fit:cover}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(60px,9vw,120px);background:linear-gradient(180deg,rgb(17 38 80/0),#112650);pointer-events:none}
 .strip{background:#112650}
+/* scene: moon and palms float in .sky; laptop and router sit together in .art */
+.hero .sky{position:absolute;inset:0;pointer-events:none}
+.moon,.palms{position:absolute;display:block;height:auto}
+.moon{filter:drop-shadow(0 0 18px rgb(220 230 255/.45)) drop-shadow(0 0 60px rgb(180 200 255/.25))}
 .laptop{display:block;height:auto;filter:drop-shadow(0 22px 26px rgb(0 0 0/.55))}
-@media(min-width:1000px){.hero .laptop{position:absolute;right:6%;bottom:3%;width:clamp(360px,38vw,640px)}}
-@media(max-width:999px){.hero{min-height:0}.hero .art{position:relative;inset:auto;display:flex;justify-content:center;padding:8px max(5vw,16px) clamp(24px,6vw,48px)}.hero .laptop{width:min(92%,520px)}}
+.router{display:block;height:auto;filter:drop-shadow(0 14px 16px rgb(0 0 0/.55))}
+.hero .art{display:flex;align-items:flex-end;pointer-events:none;z-index:2}
+.hero .art picture{display:contents}
+.hero .router{order:-1;flex:none}
+.hero .laptop{flex:none}
+/* the gap is a share of the screen width, so it grows and shrinks with browser zoom */
+@media(min-width:1000px){
+.hero .copy{max-width:min(520px,40vw)}
+.hero .art{position:absolute;inset:0;justify-content:flex-end;gap:0;padding:0 19vw 1.5vw 0}
+.hero .laptop{width:34vw}
+.hero .router{width:12.5vw;margin:0 2.6vw .3vw 0}
+.hero .palms{right:-3%;bottom:2%;width:clamp(320px,34vw,600px)}
+.hero .moon{right:30%;top:6%;width:clamp(90px,9vw,160px)}
+}
+@media(max-width:999px){
+.hero{min-height:0}
+.hero .art{position:relative;justify-content:center;gap:0;padding:8px max(5vw,16px) clamp(24px,6vw,48px)}
+.hero .laptop{width:58vw}
+.hero .router{width:26vw;margin-right:4vw}
+.hero .palms{right:-12%;bottom:16px;width:clamp(220px,62vw,420px)}
+.hero .moon{top:22px;right:max(4vw,14px);width:clamp(52px,11vw,90px)}
+}
 .strip{padding-inline:max(5vw,16px)}
+@media(min-width:1000px){.hero{min-height:clamp(580px,46vw,800px)}}
+@media(min-width:1000px){.hero{min-height:max(580px,46vw);max-height:none}}
+@media(min-width:1000px){.hero .palms{width:34vw}.hero .moon{width:9vw}}
+/* gap widens faster than the scene: close when zoomed in, spread out when zoomed out */
+@media(min-width:1000px){.hero .router{margin-right:max(8px,calc((100vw - 900px) * .12))}}
+/* height is capped so the seamless background repeats on wide or zoomed-out screens;
+   scene pieces size by the smaller of screen width (vw) and section height (cqh) */
+@media(min-width:1000px){
+.hero{min-height:0;height:clamp(580px,46vw,780px);container-type:size}
+.hero .laptop{width:min(34vw,74cqh)}
+.hero .router{width:min(12.5vw,27cqh)}
+.hero .palms{width:min(34vw,74cqh)}
+.hero .moon{width:min(9vw,19.5cqh)}
+}
+
+/* ---------- day / night scenes (set on <html data-scene>) ---------- */
+.sun{position:absolute;display:block;height:auto;transform:translate(50%,-50%);pointer-events:none}
+.hero .sky{--ms:clamp(52px,11vw,90px)}
+.hero .sun{width:calc(var(--ms) * 4.5);right:calc(max(4vw,14px) + var(--ms) / 2);top:calc(22px + var(--ms) / 2)}
+@media(min-width:1000px){.hero .sky{--ms:min(9vw,19.5cqh)}.hero .moon{width:var(--ms)}.hero .sun{right:calc(30% + var(--ms) / 2);top:calc(6% + var(--ms) / 2)}}
+.hero .sun,.hero .day{display:none}
+:root[data-scene=day] .hero .sun,:root[data-scene=day] .hero .day{display:block}
+:root[data-scene=day] .hero .moon,:root[data-scene=day] .hero .palms:not(.day),:root[data-scene=day] .hero .router:not(.day){display:none}
+:root[data-scene=day] .hero{background-color:#2a6db0;background-image:url(images/hero-day-beach.jpg);background-image:image-set(url(images/hero-day-beach.webp) type("image/webp"),url(images/hero-day-beach.jpg) type("image/jpeg"))}
+:root[data-scene=day] .hero::before{background:linear-gradient(90deg,rgb(8 38 86/.62),rgb(8 38 86/.25) 45%,rgb(8 38 86/0) 65%)}
+:root[data-scene=day] .hero::after{background:linear-gradient(180deg,rgb(10 90 122/0),#0a5a7a)}
+:root[data-scene=day] .strip{background:#0a5a7a}
+:root[data-scene=day] .hero h1,:root[data-scene=day] .hero .copy p{text-shadow:0 1px 3px rgb(0 20 50/.55),0 2px 18px rgb(0 20 50/.35)}
+@media(max-width:999px){:root[data-scene=day] .hero::before{background:linear-gradient(180deg,rgb(8 38 86/.6),rgb(8 38 86/.2) 55%,rgb(8 38 86/0) 75%)}}

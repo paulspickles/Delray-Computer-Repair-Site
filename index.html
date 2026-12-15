@@ -9,6 +9,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+/* Day or night scene, from real sunrise/sunset in Delray Beach. Add #day or #night to the address to preview. */
+(function(){
+  var LAT=26.4615,LON=-80.0728,R=Math.PI/180;
+  function isDay(now){
+    var jd=now/86400000+2440587.5,base=Math.round(jd-2451545-0.0008+LON/360);
+    for(var n=base-1;n<=base+1;n++){
+      var J=n-LON/360,M=(357.5291+0.98560028*J)%360,C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R),
+          L=(M+C+282.9372)%360,Jt=2451545+J+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R),
+          d=Math.asin(Math.sin(L*R)*Math.sin(23.44*R)),
+          w=Math.acos((Math.sin(-0.833*R)-Math.sin(LAT*R)*Math.sin(d))/(Math.cos(LAT*R)*Math.cos(d)))/R,
+          rise=(Jt-w/360-2440587.5)*86400000,set=(Jt+w/360-2440587.5)*86400000;
+      if(now>=rise&&now<set)return true;
+    }
+    return false;
+  }
+  function apply(){
+    var h=location.hash,scene=h==='#day'?'day':h==='#night'?'night':(isDay(Date.now())?'day':'night');
+    document.documentElement.setAttribute('data-scene',scene);
+  }
+  apply();setInterval(apply,60000);addEventListener('hashchange',apply);
+})();
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,12 +61,37 @@
       <a class="btn ghost" href="#contact">Send us a message</a>
     </div>
   </div>
+  <div class="sky" aria-hidden="true">
+    <picture>
+      <source srcset="images/palms.webp" type="image/webp">
+      <img class="palms" src="images/palms.png" width="900" height="921" alt="">
+    </picture>
+    <picture>
+      <source srcset="images/moon.webp" type="image/webp">
+      <img class="moon" src="images/moon.png" width="300" height="300" alt="">
+    </picture>
+    <picture>
+      <source srcset="images/palms-day.webp" type="image/webp">
+      <img class="palms day" src="images/palms-day.png" width="900" height="921" alt="" loading="lazy">
+    </picture>
+    <picture>
+      <source srcset="images/sun.webp" type="image/webp">
+      <img class="sun" src="images/sun.png" width="640" height="640" alt="" loading="lazy">
+    </picture>
+  </div>
   <div class="art">
     <picture>
       <source srcset="images/laptop.webp" type="image/webp">
       <img class="laptop" src="images/laptop.png" width="1100" height="735" alt="Laptop showing a green check mark after a successful repair">
     </picture>
-    <!-- Add the router and palm tree images here, next to the laptop. -->
+    <picture>
+      <source srcset="images/router.webp" type="image/webp">
+      <img class="router" src="images/router.png" width="700" height="447" alt="Wi-Fi router with blue status lights">
+    </picture>
+    <picture>
+      <source srcset="images/router-day.webp" type="image/webp">
+      <img class="router day" src="images/router-day.png" width="700" height="447" alt="Wi-Fi router with blue status lights" loading="lazy">
+    </picture>
   </div>
 </section>
 
